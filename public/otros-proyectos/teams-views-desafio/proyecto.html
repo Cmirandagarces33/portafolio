@@ -59,12 +59,15 @@
  render(0);
  // Ajuste al alto de la ventana: si la sesión no cabe, el panel de imagen se achica
  // (mantiene su proporción y queda centrado) para no tener que bajar con la barra de la página.
- var sec=$('pf-sesion'), MINW=320, ult='';
+ // En ventanas de menos de 850 px de alto (portátiles de hasta ~18") no se ajusta: se deja la barra
+ // de la página y la imagen conserva su tamaño completo.
+ var sec=$('pf-sesion'), MINW=320, ALTO_MIN=850, ult='';
  function ajustar(){
   if(!sec.isConnected){removeEventListener('resize',ajustar);if(ro)ro.disconnect();return;}
   var clave=sec.parentNode.clientWidth+'x'+innerHeight; if(clave===ult)return; ult=clave;
   var poner=function(w){if(w==null)sec.style.removeProperty('--tv-mw');else sec.style.setProperty('--tv-mw',w+'px');};
   poner(null);
+  if(innerHeight<ALTO_MIN)return;
   var r=sec.getBoundingClientRect(), y=scrollY, abajo=document.documentElement.scrollHeight-(r.bottom+y);
   var disp=innerHeight-(r.top+y)-abajo;
   if(r.height<=disp)return;
