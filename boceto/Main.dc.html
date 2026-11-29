@@ -171,10 +171,10 @@ button.nav:hover{background:#e9e9ec}
 </aside>
 
 <!-- MAIN -->
-<main style="flex:999 1 640px;min-width:0;box-sizing:border-box;padding:28px 24px 28px;display:flex;flex-direction:column;gap:16px">
+<main style="flex:999 1 640px;min-width:0;box-sizing:border-box;padding:16px 24px 16px;display:flex;flex-direction:column;gap:12px">
 
-<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px">
-<h1 style="margin:0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-0.02em">{{pageTitle}}</h1>
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:0">
+<h1 style="margin:0;font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-0.02em">{{pageTitle}}</h1>
 </header>
 
 <sc-if value="{{isLibrary}}" hint-placeholder-val="{{ true }}">
@@ -322,6 +322,10 @@ button.nav:hover{background:#e9e9ec}
 <sc-if value="{{pjEmpty}}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid #e2e2e6;padding:28px 20px;text-align:center;color:#52525b;font-size:13px">No hay proyectos que coincidan con la búsqueda.</div></sc-if>
 <div style="border-top:1px solid #e2e2e6"></div>
 </section>
+</sc-if>
+<sc-if value="{{hasProjectPage}}" hint-placeholder-val="{{ false }}">
+<!-- PROYECTO CON SESIÓN PROPIA: se carga desde su archivo y no se repinta por dentro -->
+<div data-estatico="1" data-cargar="{{projectSrc}}" style="min-width:0"><div style="padding:22px 10px;font-size:13px;color:#52525b">Cargando proyecto…</div></div>
 </sc-if>
 <sc-if value="{{hasProject}}" hint-placeholder-val="{{ false }}">
 <section aria-label="Proyecto" style="box-sizing:border-box;width:min(560px,100%);background:#fff;border:1px solid #e2e2e6;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px">
@@ -535,7 +539,9 @@ class Component extends DCLogic {
         id: 'teams-views-desafio', title: 'Teams Views Desafío',
         desc: 'Página web que consulta la API oficial de Kick para mostrar, en tiempo real, las vistas individuales de cada streamer del Desafío y el total por team, y genera un directorio de atajos para saltar rápido a cada canal.',
         tags: ['JavaScript', 'HTML', 'CSS', 'JSON'], status: 'prod', year: '2026',
-        img: '/assets/otros-proyectos/teams-views-desafio.jpg', imgAlt: 'Gráfico de burbujas con las vistas de cada equipo sobre un mapa'
+        img: '/assets/otros-proyectos/teams-views-desafio.jpg', imgAlt: 'Gráfico de burbujas con las vistas de cada equipo sobre un mapa',
+        // Sesión del proyecto: se carga desde su archivo, como los artículos.
+        src: '/otros-proyectos/teams-views-desafio/proyecto.html'
       }, {
         id: 'landing-academia-futbol', ejemplo: true, title: 'Landing de academia de fútbol',
         desc: 'Página de presentación responsiva para una escuela de fútbol, con horarios y formulario de contacto.',
@@ -576,7 +582,7 @@ class Component extends DCLogic {
       return { name: c.name, count: c.count, color: c.color, fill: c.color + '33', style: chipStyle(on, c.color), pressed: on ? 'true' : 'false', onPick: () => this.setState({ pjFolder: c.id }) };
     });
     let projSel = null;
-    FOLDERS.forEach((f) => f.items.forEach((it) => { if (it.id === selId) projSel = { title: it.title, folder: f.name.replace(/^\d+\.\s*/, ''), color: f.color }; }));
+    FOLDERS.forEach((f) => f.items.forEach((it) => { if (it.id === selId) projSel = { title: it.title, folder: f.name.replace(/^\d+\.\s*/, ''), color: f.color, src: it.src || '' }; }));
     const MAX = 5;
     const visible = (this.state && this.state.visible) || ['cl', 'mu', 'll', 'pl', 'bl'];
     const byId = {};
@@ -748,7 +754,9 @@ class Component extends DCLogic {
       copyDraftLabel: copied === 'borrador' ? '¡Copiado!' : 'Copiar borrador',
       folders: folders,
       proj: projSel || { title: '', folder: '', color: '#a1a1aa' },
-      hasProject: !!projSel,
+      hasProject: !!projSel && !projSel.src,
+      hasProjectPage: !!projSel && !!projSel.src,
+      projectSrc: (projSel && projSel.src) || '',
       noProject: !projSel,
       pjQuery: (this.state && this.state.pjQuery) || '',
       onPjSearch: (e) => this.setState({ pjQuery: e.target.value }),
