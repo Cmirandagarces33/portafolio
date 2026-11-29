@@ -9,6 +9,8 @@
 .tv-sesion .tbtn{transition:background .15s}
 .tv-sesion .tbtn:hover{filter:brightness(0.94)}
 .tv-sesion .tbtn:focus-visible{outline:2px solid #4a73ad;outline-offset:2px}
+.tv-sesion #pf-sesion>div:nth-child(2){min-height:440px !important}
+.tv-sesion #pf-mediabox{max-width:var(--tv-mw,100%);margin-left:auto;margin-right:auto}
 .tv-sesion{font-family:'Inter',system-ui,sans-serif;color:#18181b}
 </style>
 <!-- Sesión Teams Views Desafío. Se carga dentro de la página desde /otros-proyectos/teams-views-desafio -->
@@ -55,4 +57,27 @@
  }
  items.forEach(function(it,k){it.children[1].addEventListener('click',function(){render(k);});});
  render(0);
+ // Ajuste al alto de la ventana: si la sesión no cabe, el panel de imagen se achica
+ // (mantiene su proporción y queda centrado) para no tener que bajar con la barra de la página.
+ var sec=$('pf-sesion'), MINW=320, ult='';
+ function ajustar(){
+  if(!sec.isConnected){removeEventListener('resize',ajustar);if(ro)ro.disconnect();return;}
+  var clave=sec.parentNode.clientWidth+'x'+innerHeight; if(clave===ult)return; ult=clave;
+  var poner=function(w){if(w==null)sec.style.removeProperty('--tv-mw');else sec.style.setProperty('--tv-mw',w+'px');};
+  poner(null);
+  var r=sec.getBoundingClientRect(), y=scrollY, abajo=document.documentElement.scrollHeight-(r.bottom+y);
+  var disp=innerHeight-(r.top+y)-abajo;
+  if(r.height<=disp)return;
+  var alto=function(w){poner(w);return sec.getBoundingClientRect().height;};
+  var lo=MINW, hi=Math.floor(box.getBoundingClientRect().width);
+  var meta=Math.max(disp,alto(lo));
+  // Búsqueda binaria: el ancho más grande del panel de imagen que no pase de la meta.
+  while(hi-lo>2){var m=(lo+hi)>>1;if(alto(m)<=meta)lo=m;else hi=m;}
+  poner(lo);
+ }
+ var ro=window.ResizeObserver?new ResizeObserver(function(){ajustar();}):null;
+ if(ro)ro.observe(sec.parentNode);
+ addEventListener('resize',ajustar);
+ ajustar();
+
 })();</script>
