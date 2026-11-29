@@ -11,6 +11,28 @@
 .tv-sesion .tbtn:focus-visible{outline:2px solid #4a73ad;outline-offset:2px}
 .tv-sesion #pf-sesion>div:nth-child(2){min-height:440px !important}
 .tv-sesion #pf-mediabox{max-width:var(--tv-mw,100%);margin-left:auto;margin-right:auto}
+/* Un solo panel (título, imagen y pasos), sin subtítulo; pasos sin título ni fondo morado; botones Atrás / Sigue */
+.tv-sesion #pf-sub{display:none !important}
+.tv-sesion #pf-sesion>div:first-child{gap:0 !important}
+.tv-sesion #pf-sesion>div:first-child>div:first-child{border-bottom:0 !important;border-radius:14px 14px 0 0 !important}
+.tv-sesion #pf-sesion>div:first-child>div:nth-child(2){flex:0 0 auto !important;border-radius:0 0 14px 14px !important;border-color:#e2e2e6 !important;border-top:0 !important;background:#fafafa !important;padding:4px 22px 18px !important;box-shadow:inset 3px 0 0 rgba(104,80,192,.3),inset -3px 0 0 rgba(104,80,192,.3)}
+.tv-sesion #pf-sesion>div:first-child>div:nth-child(2)>div:first-child{display:none !important}
+.tv-sesion #pf-steps{margin-top:0 !important}
+.tv-sesion #pf-steps>div>div{top:14px !important}
+.tv-sesion #pf-steps .tstep{gap:6px !important}
+.tv-sesion #pf-steps .tnum{width:28px !important;height:28px !important;font-size:12px !important}
+.tv-sesion #pf-steps .tstep>span:last-child{font-size:12.5px !important}
+.tv-sesion #pf-panel{display:flex !important;flex-direction:column}
+.tv-nav{position:sticky;bottom:0;margin-top:auto;padding-top:16px;display:flex;gap:8px;background:inherit}
+.tv-nav button{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:40px;padding:0 11px;border:1.5px solid #18181b;border-radius:10px;font:600 13px/1 'Inter',system-ui,sans-serif;color:#18181b;cursor:pointer;white-space:nowrap}
+.tv-nav .tv-atras{background:#fff}
+.tv-nav .tv-sigue{flex:1 1 auto;min-width:0;justify-content:space-between;background:#bfe5c8}
+.tv-nav .tv-sigue{height:auto;min-height:40px;padding-top:7px;padding-bottom:7px;white-space:normal;text-align:left;line-height:1.3}
+.tv-nav .tv-atras:hover{background:#f4f4f5}
+.tv-nav .tv-sigue:hover{background:#aedcb9}
+.tv-nav button:focus-visible{outline:2px solid #4a73ad;outline-offset:2px}
+.tv-nav button:disabled{opacity:.4;cursor:default}
+.tv-nav button:disabled:hover{background:#fff}
 .tv-sesion{font-family:'Inter',system-ui,sans-serif;color:#18181b}
 </style>
 <!-- Sesión Teams Views Desafío. Se carga dentro de la página desde /otros-proyectos/teams-views-desafio -->
@@ -54,7 +76,17 @@
    lab.style.color=on?'#18181b':'#71717a';lab.style.fontWeight=on?'600':'400';
   });
   media(s,i);
+  if(typeof navAct==='function')navAct();
  }
+ // Botones Atrás / Sigue al final del panel de texto
+ var nav=document.createElement('div');nav.className='tv-nav';
+ nav.innerHTML='<button type="button" class="tv-atras"><span aria-hidden="true">←</span>Atrás</button><button type="button" class="tv-sigue"><span></span><span aria-hidden="true">→</span></button>';
+ $('pf-panel').appendChild(nav);
+ var bA=nav.children[0], bS=nav.children[1];
+ bA.addEventListener('click',function(){if(cur>0)render(cur-1);});
+ bS.addEventListener('click',function(){if(cur<STEPS.length-1)render(cur+1);});
+ function navAct(){var ult=cur===STEPS.length-1;bA.disabled=cur===0;bS.disabled=ult;
+  bS.firstChild.textContent=ult?'Fin de la sesión':'Sigue: '+STEPS[cur+1].label;}
  items.forEach(function(it,k){it.children[1].addEventListener('click',function(){render(k);});});
  render(0);
  // Ajuste al alto de la ventana: si la sesión no cabe, el panel de imagen se achica
