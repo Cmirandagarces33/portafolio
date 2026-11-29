@@ -23,7 +23,9 @@
 .tv-sesion #pf-steps .tnum{width:28px !important;height:28px !important;font-size:12px !important}
 .tv-sesion #pf-steps .tstep>span:last-child{font-size:12.5px !important}
 .tv-sesion #pf-panel{display:flex !important;flex-direction:column}
-.tv-nav{position:sticky;bottom:0;margin-top:auto;padding-top:16px;display:flex;gap:8px;background:inherit}
+.tv-sesion #pf-sesion>div:nth-child(2){flex-basis:400px !important}
+.tv-nav{position:sticky;bottom:-22px;margin:auto 0 -22px;padding:16px 0 22px;display:flex;gap:8px;background:#fafafa}
+.tv-nav::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px;background:linear-gradient(rgba(250,250,250,0),#fafafa);pointer-events:none}
 .tv-nav button{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:40px;padding:0 11px;border:1.5px solid #18181b;border-radius:10px;font:600 13px/1 'Inter',system-ui,sans-serif;color:#18181b;cursor:pointer;white-space:nowrap}
 .tv-nav .tv-atras{background:#fff}
 .tv-nav .tv-sigue{flex:1 1 auto;min-width:0;justify-content:space-between;background:#bfe5c8}
@@ -33,6 +35,7 @@
 .tv-nav button:focus-visible{outline:2px solid #4a73ad;outline-offset:2px}
 .tv-nav button:disabled{opacity:.4;cursor:default}
 .tv-nav button:disabled:hover{background:#fff}
+.tv-sesion .tv-sep{display:block;height:12px}
 .tv-sesion{font-family:'Inter',system-ui,sans-serif;color:#18181b}
 </style>
 <!-- Sesión Teams Views Desafío. Se carga dentro de la página desde /otros-proyectos/teams-views-desafio -->
@@ -47,7 +50,7 @@
  var box=$('pf-mediabox'), items=[].slice.call($('pf-steps').children);
  var CL={b:'color:#2f6fd0',g:'color:#2f9e4a',r:'color:#d64545',y:'color:#d4a017',p:'color:#e0509a'};
  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
- function mark(s){var t=esc(s.text);(s.hl||[]).forEach(function(h){t=t.replace(new RegExp(h[0],'g'),function(w){return '<span style="'+CL[h[1]]+'">'+w+'</span>';});});return t;}
+ function mark(s){var t=esc(s.text);(s.hl||[]).forEach(function(h){t=t.replace(new RegExp(h[0],'g'),function(w){return '<span style="'+CL[h[1]]+'">'+w+'</span>';});});return t.replace(/\n\n/g,'<span class="tv-sep"></span>');}
  var cur=-1;
  function media(s,i){
    if(s.kind==='none'){box.setAttribute('style',PH);box.textContent='Imagen del paso '+(i+1)+' (pendiente)';return;}
