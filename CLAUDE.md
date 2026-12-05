@@ -9,6 +9,7 @@ Portafolio de Cristian David Miranda Garcés, Ingeniero de Sistemas, sobre anál
 - **Nunca trabajar directamente en `main`.** Todo cambio se hace primero en la rama `test`.
 - Cada cambio en `test` genera una vista previa en Cloudflare (`test-portafolio.cmirandagarces33.workers.dev`). El paso de `test` a `main` solo se hace cuando Cristian lo aprueba, con un pull request.
 - Los mensajes de commit se escriben en español y explican qué cambió.
+- **Autoría de los commits:** el autor es Cristian (`user.name` "Cristian David Miranda Garcés", `user.email` `cmirandagarces33@gmail.com`), para que cuenten en su gráfico de GitHub. Claude va como coautor con las líneas `Co-Authored-By` que indique el sistema. Aplica a todo commit, también a los que toquen cuadernos `.ipynb`. Nunca poner a Claude como autor. Vale hacia adelante: no reescribir el historial. Ejemplo: `git -c user.name="Cristian David Miranda Garcés" -c user.email="cmirandagarces33@gmail.com" commit -F archivo`.
 - Cristian está aprendiendo: antes de un cambio grande, explicar brevemente qué se va a hacer y por qué.
 - Los cuadernos de Colab los hace Cristian. No escribir análisis ni conclusiones por él sin que lo pida.
 
