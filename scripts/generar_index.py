@@ -27,7 +27,8 @@ if restos:
 # el navegador no pida un archivo inexistente antes de que support.js las rellene.
 html = html.replace('<img src="{{', '<img data-dc-src="{{')
 
-html = html.replace('src="./support.js"', 'src="/support.js"')
+# defer: el navegador dibuja el esqueleto de carga sin esperar a support.js (que se ejecuta al terminar de leer la página).
+html = html.replace('src="./support.js"', 'src="/support.js" defer')
 
 relativas = re.findall(r'(?:src|href)="(?:assets/|support\.js)[^"]*"', html)
 if relativas:
@@ -35,6 +36,17 @@ if relativas:
 html = html.replace('<html lang="en">', '<html lang="es">', 1)
 html = html.replace("<title>Portafolio Panel</title>",
                     "<title>Portafolio · Cristian David Miranda Garces</title>", 1)
+
+# Esqueleto de carga (boceto/esqueleto.html): la parte @cabeza va en <head> y la @cuerpo al inicio de <body>.
+esq = (raiz / "boceto/esqueleto.html").read_text(encoding="utf-8")
+partes = re.split(r"<!-- @(cabeza|cuerpo) -->\n", esq)
+if partes[1::2] != ["cabeza", "cuerpo"]:
+    raise SystemExit("boceto/esqueleto.html debe tener las marcas <!-- @cabeza --> y <!-- @cuerpo -->")
+cabeza, cuerpo = partes[2], partes[4]
+if html.count("</head>") != 1 or html.count("<body>") != 1:
+    raise SystemExit("No encuentro <head> o <body> para insertar el esqueleto")
+html = html.replace("</head>", cabeza + "</head>", 1)
+html = html.replace("<body>", "<body>\n" + cuerpo, 1)
 
 (raiz / "public/index.html").write_text(html, encoding="utf-8")
 print("Listo: public/index.html")

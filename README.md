@@ -8,6 +8,7 @@ Portafolio de Cristian David Miranda Garcés, Ingeniero de Sistemas, con enfoque
 boceto/
   Main.dc.html          Diseño de la página (HTML, CSS y lógica en un solo archivo)
   assets_manifest.json  Relación entre los ids /_blob/... del diseño y los archivos de public/assets/
+  esqueleto.html        Esqueleto de carga que se ve mientras la página se dibuja (lo inserta el generador)
 public/                 Lo único que se publica
   index.html            Generado, no se edita a mano
   support.js            Runtime mínimo que pinta la plantilla en un navegador normal

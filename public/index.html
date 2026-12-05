@@ -3,9 +3,156 @@
 <head>
 <meta charset="utf-8">
 <title>Portafolio · Cristian David Miranda Garces</title>
-<script src="/support.js"></script>
+<script src="/support.js" defer></script>
+<script>
+// Elige qué esqueleto mostrar según la dirección (vista) en la que se abre la página.
+(function () {
+  var p = location.pathname.replace(/\/+$/, '') || '/';
+  var v = 'otra';
+  if (p === '/') v = 'home';
+  else if (p === '/acerca-de-mi') v = 'acerca';
+  else if (p === '/curriculum') v = 'cv';
+  else if (p === '/otros-proyectos') v = 'otros';
+  document.documentElement.setAttribute('data-vista', v);
+})();
+</script>
+<style>
+/* La plantilla queda oculta hasta que support.js termina el primer dibujo. */
+x-dc:not([data-listo]){display:none!important}
+#esqueleto{position:fixed;left:0;top:0;right:0;bottom:0;z-index:5;display:flex;overflow:hidden;background:#ececee;font-family:system-ui,sans-serif}
+#esqueleto *{box-sizing:border-box}
+#esqueleto .sk{position:relative;overflow:hidden;background:#e2e2e6;border-radius:6px;flex:none}
+#esqueleto .sk::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:sk-brillo 1.4s ease-in-out infinite}
+@keyframes sk-brillo{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){#esqueleto .sk::after{animation:none}}
+#esqueleto .sk-side{flex:none;width:61px;display:flex;flex-direction:column;align-items:center;padding:17px 0 12px;background:#f3f3f5;border-right:1px solid #e2e2e6}
+#esqueleto .sk-nav{margin-top:19px;display:flex;flex-direction:column;gap:4px}
+#esqueleto .sk-nav i{display:flex;align-items:center;justify-content:center;width:40px;height:32px;border:1px solid transparent;border-radius:8px}
+#esqueleto .sk-nav i b{display:block;width:16px;height:16px;border-radius:4px;background:#e2e2e6}
+html[data-vista=home] .sk-nav i:nth-child(1),html[data-vista=acerca] .sk-nav i:nth-child(2),html[data-vista=cv] .sk-nav i:nth-child(3),html[data-vista=otros] .sk-nav i:nth-child(4){background:#fff;border-color:#e2e2e6}
+#esqueleto .sk-main{flex:1;min-width:0;padding:16px 24px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+#esqueleto .sk-panel{background:#fff;border:1px solid #e2e2e6;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:16px}
+#esqueleto .sk-caja{background:#fafafa;border:1px solid #e2e2e6;border-radius:10px}
+#esqueleto .sk-fila{display:flex;align-items:center;gap:12px}
+#esqueleto .sk-vista{display:none;flex-direction:column;gap:12px}
+html[data-vista=home] #esqueleto .sk-vista.v-home,html[data-vista=acerca] #esqueleto .sk-vista.v-acerca,html[data-vista=cv] #esqueleto .sk-vista.v-cv,html[data-vista=otros] #esqueleto .sk-vista.v-otros,html[data-vista=otra] #esqueleto .sk-vista.v-otra{display:flex}
+/* Biblioteca */
+#esqueleto .sk-cols{display:grid;grid-template-columns:repeat(5,1fr);flex:1;min-width:0;overflow:hidden}
+#esqueleto .sk-col{border-right:1px solid #e2e2e6;display:flex;flex-direction:column}
+#esqueleto .sk-col:last-child{border-right:0}
+#esqueleto .sk-col-cab{height:53px;border-bottom:1px solid #e2e2e6;padding:0 12px;display:flex;align-items:center;gap:10px}
+#esqueleto .sk-col-cuerpo{flex:1;display:flex;align-items:center;justify-content:center}
+/* Otros proyectos */
+#esqueleto .sk-proy{display:flex;gap:20px;align-items:center;padding:18px 20px;border-top:1px solid #e2e2e6}
+#esqueleto .sk-lineas{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+</style>
 </head>
 <body>
+<div id="esqueleto" aria-hidden="true">
+<div class="sk-side">
+<div class="sk" style="width:22px;height:22px;border-radius:6px"></div>
+<div class="sk-nav"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="sk" style="margin-top:auto;width:40px;height:40px;border-radius:50%"></div>
+</div>
+<div class="sk-main">
+
+<!-- Biblioteca de artículos -->
+<div class="sk-vista v-home">
+<div class="sk" style="width:205px;height:24px"></div>
+<div class="sk-panel">
+<div class="sk-caja" style="height:136px"></div>
+<div class="sk-fila" style="gap:16px;align-items:stretch;height:423px">
+<div class="sk-caja sk-cols">
+<div class="sk-col"><div class="sk-col-cab"><div class="sk" style="width:24px;height:24px;border-radius:50%"></div><div class="sk" style="width:70px;height:12px"></div></div><div class="sk-col-cuerpo"><div class="sk" style="width:128px;height:190px;border-radius:8px"></div></div></div>
+<div class="sk-col"><div class="sk-col-cab"><div class="sk" style="width:24px;height:24px;border-radius:50%"></div><div class="sk" style="width:70px;height:12px"></div></div><div class="sk-col-cuerpo"><div class="sk" style="width:128px;height:190px;border-radius:8px"></div></div></div>
+<div class="sk-col"><div class="sk-col-cab"><div class="sk" style="width:24px;height:24px;border-radius:50%"></div><div class="sk" style="width:70px;height:12px"></div></div><div class="sk-col-cuerpo"><div class="sk" style="width:128px;height:190px;border-radius:8px"></div></div></div>
+<div class="sk-col"><div class="sk-col-cab"><div class="sk" style="width:24px;height:24px;border-radius:50%"></div><div class="sk" style="width:70px;height:12px"></div></div><div class="sk-col-cuerpo"></div></div>
+<div class="sk-col"><div class="sk-col-cab"><div class="sk" style="width:24px;height:24px;border-radius:50%"></div><div class="sk" style="width:70px;height:12px"></div></div><div class="sk-col-cuerpo"></div></div>
+</div>
+<div class="sk-caja" style="width:172px;flex:none;padding:12px 10px;display:flex;flex-direction:column;gap:14px">
+<div class="sk" style="width:100px;height:11px"></div>
+<div class="sk-fila"><div class="sk" style="width:22px;height:22px"></div><div class="sk" style="flex:1;height:12px"></div></div>
+<div class="sk-fila"><div class="sk" style="width:22px;height:22px"></div><div class="sk" style="flex:1;height:12px"></div></div>
+<div class="sk-fila"><div class="sk" style="width:22px;height:22px"></div><div class="sk" style="flex:1;height:12px"></div></div>
+<div class="sk-fila"><div class="sk" style="width:22px;height:22px"></div><div class="sk" style="flex:1;height:12px"></div></div>
+<div class="sk-fila"><div class="sk" style="width:22px;height:22px"></div><div class="sk" style="flex:1;height:12px"></div></div>
+<div class="sk-fila"><div class="sk" style="width:22px;height:22px"></div><div class="sk" style="flex:1;height:12px"></div></div>
+</div>
+</div>
+</div>
+<div class="sk-panel" style="gap:12px">
+<div class="sk-fila" style="justify-content:space-between"><div class="sk" style="width:140px;height:12px"></div><div class="sk-caja" style="width:256px;height:32px;border-radius:8px"></div></div>
+<div class="sk" style="height:14px"></div>
+<div class="sk" style="height:14px"></div>
+</div>
+</div>
+
+<!-- Acerca de mí -->
+<div class="sk-vista v-acerca">
+<div class="sk" style="width:125px;height:24px"></div>
+<div class="sk-panel">
+<div class="sk-caja" style="display:flex;gap:40px;padding:40px;height:640px;overflow:hidden">
+<div style="flex:1;min-width:0;max-width:723px;display:flex;flex-direction:column;gap:14px">
+<div class="sk" style="width:260px;height:22px"></div>
+<div class="sk" style="height:14px"></div><div class="sk" style="width:60%;height:14px"></div>
+<div class="sk" style="height:14px;margin-top:14px"></div><div class="sk" style="height:14px"></div><div class="sk" style="height:14px"></div><div class="sk" style="height:14px"></div><div class="sk" style="width:70%;height:14px"></div>
+<div class="sk" style="height:14px;margin-top:14px"></div><div class="sk" style="height:14px"></div><div class="sk" style="height:14px"></div><div class="sk" style="width:55%;height:14px"></div>
+<div class="sk" style="height:14px;margin-top:14px"></div><div class="sk" style="height:14px"></div><div class="sk" style="height:14px"></div><div class="sk" style="width:80%;height:14px"></div>
+</div>
+<div style="flex:none;width:280px;display:flex;flex-direction:column;gap:16px">
+<div class="sk" style="width:270px;height:165px;border-radius:8px"></div>
+<div class="sk" style="width:250px;height:165px;border-radius:8px"></div>
+<div class="sk" style="width:270px;height:190px;border-radius:8px"></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Currículum -->
+<div class="sk-vista v-cv">
+<div class="sk" style="width:100px;height:24px"></div>
+<div class="sk-panel" style="padding:15px">
+<div class="sk-fila" style="justify-content:space-between">
+<div class="sk-caja" style="width:170px;height:36px;border-radius:8px"></div>
+<div class="sk-fila" style="gap:8px"><div class="sk-caja" style="width:165px;height:32px;border-radius:8px"></div><div class="sk-caja" style="width:153px;height:32px;border-radius:8px"></div></div>
+</div>
+<div class="sk-caja" style="height:570px;margin-top:-1px;padding:16px 0 0;display:flex;justify-content:center;overflow:hidden">
+<div class="sk" style="width:min(820px,80%);height:100%;border-radius:4px 4px 0 0"></div>
+</div>
+</div>
+</div>
+
+<!-- Otros proyectos -->
+<div class="sk-vista v-otros">
+<div class="sk" style="width:150px;height:24px"></div>
+<div class="sk-panel" style="padding:0;gap:0;overflow:hidden">
+<div class="sk-fila" style="padding:16px 20px;gap:18px;flex-wrap:wrap">
+<div class="sk-caja" style="width:380px;max-width:100%;height:34px;border-radius:8px"></div>
+<div class="sk-fila" style="gap:8px"><div class="sk-caja" style="width:102px;height:32px;border-radius:8px"></div><div class="sk-caja" style="width:158px;height:32px;border-radius:8px"></div><div class="sk-caja" style="width:168px;height:32px;border-radius:8px"></div><div class="sk-caja" style="width:176px;height:32px;border-radius:8px"></div></div>
+</div>
+<div class="sk-proy"><div class="sk" style="width:96px;height:96px;border-radius:8px"></div><div class="sk-lineas"><div class="sk" style="width:220px;height:19px"></div><div class="sk" style="width:90%;height:13px"></div><div class="sk" style="width:60%;height:13px"></div><div class="sk" style="width:330px;max-width:100%;height:20px;margin-top:2px"></div></div></div>
+<div class="sk-proy"><div class="sk" style="width:96px;height:96px;border-radius:8px"></div><div class="sk-lineas"><div class="sk" style="width:260px;height:19px"></div><div class="sk" style="width:75%;height:13px"></div><div class="sk" style="width:330px;max-width:100%;height:20px;margin-top:2px"></div></div></div>
+<div class="sk-proy"><div class="sk" style="width:96px;height:96px;border-radius:8px"></div><div class="sk-lineas"><div class="sk" style="width:240px;height:19px"></div><div class="sk" style="width:70%;height:13px"></div><div class="sk" style="width:330px;max-width:100%;height:20px;margin-top:2px"></div></div></div>
+<div class="sk-proy"><div class="sk" style="width:96px;height:96px;border-radius:8px"></div><div class="sk-lineas"><div class="sk" style="width:250px;height:19px"></div><div class="sk" style="width:72%;height:13px"></div><div class="sk" style="width:330px;max-width:100%;height:20px;margin-top:2px"></div></div></div>
+</div>
+</div>
+
+<!-- Cualquier otra dirección (artículos y páginas de proyecto) -->
+<div class="sk-vista v-otra">
+<div class="sk" style="width:200px;height:24px"></div>
+<div class="sk-panel">
+<div class="sk-caja" style="height:520px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<div class="sk" style="width:55%;height:26px"></div>
+<div class="sk" style="height:14px"></div><div class="sk" style="width:80%;height:14px"></div>
+<div class="sk" style="height:220px;margin-top:10px;border-radius:8px"></div>
+<div class="sk" style="height:14px"></div><div class="sk" style="width:65%;height:14px"></div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">

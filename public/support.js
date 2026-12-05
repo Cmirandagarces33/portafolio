@@ -214,6 +214,12 @@
         nodes.forEach(function (n) { holder.appendChild(n); });
         morph(root, holder);
         cargarEstaticos(root);
+        // Primer dibujo terminado: se muestra la página y se quita el esqueleto de carga.
+        if (!root.hasAttribute('data-listo')) {
+          root.setAttribute('data-listo', '');
+          var esq = document.getElementById('esqueleto');
+          if (esq) esq.parentNode.removeChild(esq);
+        }
       } catch (err) {
         console.error('support.js: error al pintar la página', err);
       }
