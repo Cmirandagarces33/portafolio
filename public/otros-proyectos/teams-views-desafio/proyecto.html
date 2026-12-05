@@ -155,4 +155,28 @@
  addEventListener('resize',ajustar);
  ajustar();
 
+ // Botones de la cabecera: Link y GitHub abren sus direcciones en pestaña nueva;
+ // Compartir usa el menú nativo del equipo y, si no existe, copia el enlace de la sesión.
+ var URL_LINK='https://teamsviewsdeadsafio4.cmirandagarces33.workers.dev/', URL_GH='https://github.com/Cmirandagarces33/teamsviewsdeadsafio4';
+ function btn(n){return sec.querySelector('button[aria-label="'+n+'"]');}
+ function abrir(u){return function(){window.open(u,'_blank','noopener,noreferrer');};}
+ var bl=btn('Link'), bg=btn('GitHub'), bc=btn('Compartir');
+ if(bl)bl.addEventListener('click',abrir(URL_LINK));
+ if(bg)bg.addEventListener('click',abrir(URL_GH));
+ if(bc){
+  var tx=bc.lastChild, orig=tx.textContent, tm=null;
+  var avisar=function(t){tx.textContent=t;clearTimeout(tm);tm=setTimeout(function(){tx.textContent=orig;},2000);};
+  bc.addEventListener('click',function(){
+   var url=location.origin+'/otros-proyectos/teams-views-desafio';
+   if(navigator.share){navigator.share({title:'Teams Views Desafío',text:'Teams Views Desafío, un proyecto del portafolio de Cristian Miranda',url:url}).catch(function(e){if(e&&e.name==='AbortError')return;copiar(url);});return;}
+   copiar(url);
+  });
+  var copiar=function(url){
+   var ok=function(){avisar('¡Copiado!');}, no=function(){avisar('No se pudo copiar');};
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,function(){viejo(url)?ok():no();});return;}
+   viejo(url)?ok():no();
+  };
+  var viejo=function(url){var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy');}catch(e){}t.remove();return r;};
+ }
+
 })();</script>
