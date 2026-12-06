@@ -295,14 +295,23 @@ button.nav:hover{background:#e9e9ec}
 </div>
 <div role="list" aria-label="Lista de proyectos">
 <sc-for list="{{pjRows}}" as="p" hint-placeholder-count="1">
-<article role="listitem" class="prow" style="display:flex;align-items:center;gap:20px;padding:18px 20px;border-top:1px solid #e2e2e6">
+<article role="listitem" class="prow" onClick="{{p.onOpen}}" style="display:flex;align-items:center;gap:20px;padding:18px 20px;border-top:1px solid #e2e2e6;cursor:{{p.cursor}}">
 <sc-if value="{{p.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{p.img}}" alt="{{p.imgAlt}}" style="flex:0 0 96px;width:96px;height:96px;display:block;object-fit:cover;border-radius:8px;border:1px solid #e2e2e6;background:#fafafa"></sc-if>
 <sc-if value="{{p.noImg}}" hint-placeholder-val="{{ false }}"><div style="flex:0 0 96px;width:96px;height:96px;border-radius:8px;border:1px solid #e2e2e6;background:{{p.fallbackBg}}"></div></sc-if>
 <div style="flex:1 1 auto;min-width:0">
-<div style="font-size:19px;line-height:1.3;font-weight:500;letter-spacing:-0.01em;color:#18181b">{{p.title}}</div>
+<sc-if value="{{p.hasLink}}" hint-placeholder-val="{{ false }}"><div style="font-size:19px;line-height:1.3;font-weight:500;letter-spacing:-0.01em;color:#18181b"><a href="{{p.href}}" onClick="{{p.onOpen}}" style="color:inherit;text-decoration:none">{{p.title}}</a></div></sc-if>
+<sc-if value="{{p.noLink}}" hint-placeholder-val="{{ true }}"><div style="font-size:19px;line-height:1.3;font-weight:500;letter-spacing:-0.01em;color:#18181b">{{p.title}}</div></sc-if>
 <div style="margin-top:3px;font-size:14px;line-height:1.5;color:#52525b">{{p.desc}}</div>
 <div style="margin-top:9px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;color:#52525b">
 <span style="display:inline-flex;align-items:center;gap:7px;color:#18181b"><i style="width:8px;height:8px;border-radius:50%;background:{{p.color}}"></i><span>{{p.folder}}</span></span>
+<sc-if value="{{p.hasKind}}" hint-placeholder-val="{{ false }}"><span class="stwrap" style="position:relative;display:inline-flex">
+<span tabindex="0" aria-describedby="kd-{{p.id}}" style="display:inline-flex;align-items:center;font-size:12px;font-weight:500;color:#3f3f46;background:#fff;border:1px solid #d4d4d8;border-radius:999px;padding:2px 10px;cursor:default">{{p.kindLabel}}</span>
+<span id="kd-{{p.id}}" role="tooltip" class="sttip" style="position:absolute;left:0;bottom:calc(100% + 9px);width:270px;box-sizing:border-box;background:#fff;border:1px solid #e2e2e6;border-radius:10px;box-shadow:0 10px 28px rgba(24,24,27,0.14);padding:10px 12px;z-index:60;text-align:left">
+<span style="position:absolute;left:22px;bottom:-5px;width:8px;height:8px;background:#fff;border-right:1px solid #e2e2e6;border-bottom:1px solid #e2e2e6;transform:rotate(45deg)"></span>
+<span style="display:block;font-size:12px;font-weight:600;color:#18181b;margin-bottom:4px">{{p.kindLabel}}</span>
+<span style="display:block;font-size:12px;line-height:1.5;font-weight:400;color:#52525b">{{p.kindDesc}}</span>
+</span>
+</span></sc-if>
 <span style="display:inline-flex;flex-wrap:wrap;gap:6px"><sc-for list="{{p.tags}}" as="tg" hint-placeholder-count="3"><span style="padding:2px 8px;border-radius:6px;border:1px solid #cfcfd6;background:#efeff2;font-size:12px;color:#27272a">{{tg}}</span></sc-for></span>
 <span class="stwrap" style="position:relative;display:inline-flex">
 <span tabindex="0" aria-describedby="st-{{p.id}}" style="display:inline-flex;align-items:center;gap:7px;padding:2px 10px 2px 8px;border-radius:999px;border:1px solid {{p.stBorder}};background:{{p.stBg}};font-size:12.5px;font-weight:500;color:#18181b;cursor:default"><i style="width:7px;height:7px;border-radius:50%;background:{{p.stColor}}"></i><span>{{p.stLabel}}</span></span>
@@ -536,7 +545,7 @@ class Component extends DCLogic {
         img: '/assets/otros-proyectos/ejemplo-selector-fechas.svg', imgAlt: 'Ilustración de un calendario'
       }] },
       { id: 'f3', name: 'Desarrollo Web', color: '#6850c0', tint: '#d9d0f2', items: [{
-        id: 'teams-views-desafio', title: 'Teams Views Desafío',
+        id: 'teams-views-desafio', kind: 'estatico', title: 'Teams Views Desafío',
         desc: 'Página web que consulta la API oficial de Kick para mostrar, en tiempo real, las vistas individuales de cada streamer del Desafío y el total por team, y genera un directorio de atajos para saltar rápido a cada canal.',
         tags: ['JavaScript', 'HTML', 'CSS', 'JSON'], status: 'prod', year: '2026',
         img: '/assets/otros-proyectos/teams-views-desafio.jpg', imgAlt: 'Gráfico de burbujas con las vistas de cada equipo sobre un mapa',
@@ -549,6 +558,14 @@ class Component extends DCLogic {
         img: '/assets/otros-proyectos/ejemplo-landing-academia.svg', imgAlt: 'Ilustración de una página web'
       }] }
     ];
+    // Tipos de página de Desarrollo Web (etiqueta gris con su mensaje). Un proyecto declara su tipo con kind.
+    const TIPOS_WEB = {
+      boceto: { label: 'Boceto / Front-end', desc: 'Solo diseño visual y estructura, sin programación interna ni funcionalidades.' },
+      landing: { label: 'Landing Page', desc: 'Página única diseñada para vender un producto o captar clientes.' },
+      estatico: { label: 'Sitio Estático', desc: 'Web informativa de varias secciones, sin bases de datos ni inicio de sesión (logins).' },
+      crm: { label: 'CRM', desc: 'Sistema para la gestión de clientes, seguimiento y ventas.' },
+      webapp: { label: 'Web App', desc: 'Software completo que funciona desde el navegador con funciones avanzadas.' }
+    };
     // Estado de cada proyecto (etiqueta de color con su mensaje).
     const STATUS = {
       prod: { label: 'En producción', color: '#2f9e4a', desc: 'Versión estable desplegada. Recibe actualizaciones activas: corrección de errores, mejoras y mantenimiento.' },
@@ -566,12 +583,22 @@ class Component extends DCLogic {
     const PJ_ORDEN = ['teams-views-desafio', 'landing-academia-futbol', 'calidad-aire-cordoba', 'ventas-tienda-barrio', 'selector-fechas-accesible'];
     const ordDe = (x) => { const i = PJ_ORDEN.indexOf(x.it.id); return i < 0 ? 99 : i; };
     pjAll.sort((a, b) => ordDe(a) - ordDe(b));
+    // Abre la sección del proyecto (solo los que tienen sección propia). Respeta Ctrl/Cmd/Shift y no se activa al tocar la etiqueta.
+    const abrirProyecto = (it) => (e) => {
+      if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
+      if (e && e.target && e.target.closest && (e.target.closest('.stwrap') || (e.currentTarget !== e.target.closest('a') && e.target.closest('a')))) return;
+      if (e && e.preventDefault) e.preventDefault();
+      this.ir({ view: 'projects', article: null, pjSel: it.id });
+      window.scrollTo(0, 0);
+    };
     const pjRows = pjAll
       .filter((x) => (!pjFolder || x.f.id === pjFolder) && (!pjQ || [x.it.title, x.it.desc, x.f.name, (x.it.tags || []).join(' '), x.st.label, x.it.year].join(' ').toLowerCase().indexOf(pjQ) > -1))
       .map((x) => ({
         id: x.it.id, ejemplo: !!x.it.ejemplo, title: x.it.title, desc: x.it.desc || '', tags: x.it.tags || [], year: x.it.year || '', folder: x.f.name, color: x.f.color,
         hasImg: !!x.it.img, noImg: !x.it.img, img: x.it.img || '', imgAlt: x.it.imgAlt || '', fallbackBg: x.f.color + '24',
-        stLabel: x.st.label, stDesc: x.st.desc, stColor: x.st.color, stBorder: x.st.color + '55', stBg: x.st.color + '1a'
+        stLabel: x.st.label, stDesc: x.st.desc, stColor: x.st.color, stBorder: x.st.color + '55', stBg: x.st.color + '1a',
+        hasKind: !!TIPOS_WEB[x.it.kind], kindLabel: (TIPOS_WEB[x.it.kind] || {}).label || '', kindDesc: (TIPOS_WEB[x.it.kind] || {}).desc || '',
+        hasLink: !!x.it.src, noLink: !x.it.src, href: '/otros-proyectos/' + x.it.id, onOpen: x.it.src ? abrirProyecto(x.it) : null, cursor: x.it.src ? 'pointer' : 'default'
       }));
     const chipStyle = (on, c) => 'display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 9px;border-radius:8px;border:1px solid ' + (on ? c : '#e2e2e6') + ';background:' + (on ? c + '1f' : '#ffffff') + ';font-size:13px;font-weight:500;color:#18181b';
     const pjChips = [{ id: '', name: 'Todos', color: '#52525b', count: pjAll.length }].concat(['f3', 'f1', 'f2'].map((id) => {
