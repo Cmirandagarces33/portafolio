@@ -124,7 +124,7 @@ button.nav:hover{background:#e9e9ec}
 <span style="position:absolute;left:0;top:50%;width:12px;height:1px;background:#d8d2c6"></span>
 <div style="margin-left:16px"><button class="{{it.cls}}" style="--tint:{{f.tint}}" onClick="{{it.onOpen}}" aria-current="{{it.current}}">
 <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 2.5h6.5L14 6v9a.5.5 0 0 1-.5.5h-9.5a.5.5 0 0 1-.5-.5v-12a.5.5 0 0 1 .5-.5z"></path><path d="M10.5 2.5V6H14"></path></svg>
-<span style="flex:1;min-width:0;font-weight:500;white-space:nowrap">{{it.title}}</span>
+<span style="flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{it.title}}</span>
 </button></div>
 </div>
 </sc-for>
@@ -545,14 +545,14 @@ class Component extends DCLogic {
         img: '/assets/otros-proyectos/ejemplo-selector-fechas.svg', imgAlt: 'Ilustración de un calendario'
       }] },
       { id: 'f3', name: 'Desarrollo Web', color: '#6850c0', tint: '#d9d0f2', items: [{
-        id: 'teams-views-desafio', kind: 'estatico', title: 'Teams Views Desafío',
-        desc: 'Página web que consulta la API oficial de Kick para mostrar, en tiempo real, las vistas individuales de cada streamer del Desafío y el total por team, y genera un directorio de atajos para saltar rápido a cada canal.',
+        id: 'teams-views-desafio', kind: 'estatico', title: 'Teams Views DEDsafío',
+        desc: 'Página web que consulta la API oficial de Kick para mostrar, en tiempo real, las vistas individuales de cada streamer del DEDsafío y el total por team, y genera un directorio de atajos para saltar rápido a cada canal.',
         tags: ['JavaScript', 'HTML', 'CSS', 'JSON'], status: 'prod', year: '2026',
         img: '/assets/otros-proyectos/teams-views-desafio.jpg', imgAlt: 'Gráfico de burbujas con las vistas de cada equipo sobre un mapa',
         // Sesión del proyecto: se carga desde su archivo, como los artículos.
         src: '/otros-proyectos/teams-views-desafio/proyecto.html'
       }, {
-        id: 'repositorio-minimalista', kind: 'boceto', title: 'Boceto Repositorio minimalista',
+        id: 'repositorio-minimalista', kind: 'boceto', title: 'Boceto Repositorio minimalista', treeTitle: 'Boceto repo minimalista',
         desc: 'Base de un backend minimalista: una API pequeña, ordenada y fácil de entender. Es un boceto, todavía sin lenguaje definido.',
         tags: [], status: 'build', year: '2026',
         img: '/assets/otros-proyectos/repositorio-minimalista.jpg', imgAlt: 'Vista previa del boceto en una ventana de navegador',
@@ -693,7 +693,7 @@ class Component extends DCLogic {
       isOpen: !!pjOpen[f.id], chevRot: pjOpen[f.id] ? 'rotate(90deg)' : 'rotate(0deg)', empty: fx.reales.length === 0,
       onToggle: () => this.setState({ pjOpen: Object.assign({}, pjOpen, { [f.id]: !pjOpen[f.id] }) }),
       items: fx.reales.map((it) => ({
-        title: it.title, cls: it.id === selId && projSel ? 'pj-item on' : 'pj-item', current: it.id === selId && projSel ? 'page' : 'false',
+        title: it.treeTitle || it.title, cls: it.id === selId && projSel ? 'pj-item on' : 'pj-item', current: it.id === selId && projSel ? 'page' : 'false',
         onOpen: () => this.ir({ view: 'projects', article: null, pjSel: it.id })
       }))
     }; });

@@ -11,6 +11,7 @@ Portafolio de Cristian David Miranda Garcés, Ingeniero de Sistemas, sobre anál
 - Los mensajes de commit se escriben en español y explican qué cambió.
 - **Autoría de los commits:** el autor es Cristian (`user.name` "Cristian David Miranda Garcés", `user.email` `cmirandagarces33@gmail.com`), para que cuenten en su gráfico de GitHub. Claude va como coautor con las líneas `Co-Authored-By` que indique el sistema. Aplica a todo commit, también a los que toquen cuadernos `.ipynb`. Nunca poner a Claude como autor. Vale hacia adelante: no reescribir el historial. Ejemplo: `git -c user.name="Cristian David Miranda Garcés" -c user.email="cmirandagarces33@gmail.com" commit -F archivo`.
 - Cristian está aprendiendo: antes de un cambio grande, explicar brevemente qué se va a hacer y por qué.
+- **Sin firma de sesión:** en los textos de commits y pull requests no va nunca la línea "🤖 Generated with [Claude Code](https://claude.com/claude-code)" ni el enlace de la sesión (`https://claude.ai/code/session_...`, tampoco como línea `Claude-Session:`). La línea `Co-Authored-By` se mantiene.
 - Los cuadernos de Colab los hace Cristian. No escribir análisis ni conclusiones por él sin que lo pida.
 
 ## Privacidad (el sitio es público)
