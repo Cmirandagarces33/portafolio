@@ -699,11 +699,11 @@ class Component extends DCLogic {
         // Sesión del proyecto: se carga desde su archivo, como los artículos.
         src: '/otros-proyectos/teams-views-desafio/proyecto.html'
       }, {
-        id: 'repositorio-minimalista', kind: 'boceto', title: 'Boceto Repositorio minimalista', treeTitle: 'Boceto repo minimalista',
-        desc: 'Base de un backend minimalista: una API pequeña, ordenada y fácil de entender. Es un boceto, todavía sin lenguaje definido.',
+        id: 'portafolio-minimalista', kind: 'boceto', title: 'Boceto Portafolio minimalista', treeTitle: 'Boceto porta minimalista',
+        desc: 'Boceto de un portafolio minimalista: una sola página, ordenada y fácil de entender, con las secciones esenciales.',
         tags: [], status: 'build', year: '2026',
-        img: '/assets/otros-proyectos/repositorio-minimalista.jpg', imgAlt: 'Vista previa del boceto en una ventana de navegador',
-        src: '/otros-proyectos/repositorio-minimalista/proyecto.html'
+        img: '/assets/otros-proyectos/portafolio-minimalista.jpg', imgAlt: 'Vista previa del boceto en una ventana de navegador',
+        src: '/otros-proyectos/portafolio-minimalista/proyecto.html'
       }] }
     ];
     // Tipos de página de Desarrollo Web (etiqueta gris con su mensaje). Un proyecto declara su tipo con kind.
@@ -728,7 +728,7 @@ class Component extends DCLogic {
     const pjAll = [];
     FOLDERS.forEach((f) => f.items.forEach((it) => pjAll.push({ f: f, it: it, st: STATUS[it.status] || STATUS.build })));
     // Orden de la lista: primero el proyecto real, luego los ejemplos.
-    const PJ_ORDEN = ['teams-views-desafio', 'repositorio-minimalista', 'calidad-aire-cordoba', 'ventas-tienda-barrio', 'selector-fechas-accesible'];
+    const PJ_ORDEN = ['teams-views-desafio', 'portafolio-minimalista', 'calidad-aire-cordoba', 'ventas-tienda-barrio', 'selector-fechas-accesible'];
     const ordDe = (x) => { const i = PJ_ORDEN.indexOf(x.it.id); return i < 0 ? 99 : i; };
     pjAll.sort((a, b) => ordDe(a) - ordDe(b));
     // Abre la sección del proyecto (solo los que tienen sección propia). Respeta Ctrl/Cmd/Shift y no se activa al tocar la etiqueta.
